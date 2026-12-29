@@ -50,6 +50,7 @@ jobs:
       - name: Install Ansible
         run: |
           python3 -m pip install --user --break-system-packages "ansible-core>=2.18,<2.19"
+          ansible-galaxy collection install community.docker
 
       - name: Set up SSH key
         env:
