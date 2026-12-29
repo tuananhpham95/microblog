@@ -1,0 +1,12 @@
+[appserver]
+appserver1.tuph.arnesson.dev
+appserver2.tuph.arnesson.dev
+
+[loadbalancer]
+tuph.arnesson.dev
+
+[database]
+tuph.arnesson.dev
+
+[all:vars]
+ansible_user=deploy

@@ -1,0 +1,11 @@
+- name: Start Microblog container
+  community.docker.docker_container:
+    name: microblog
+    image: "tuph24/microblog:{{ microblog_version | default('11.0.0') }}"
+    pull: always
+    state: started
+    restart_policy: unless-stopped
+    published_ports:
+      - "8000:5000"
+    env:
+      DATABASE_URL: "mysql+pymysql://microblog:{{ mysql_password }}@{{ domain_name }}:3306/microblog"

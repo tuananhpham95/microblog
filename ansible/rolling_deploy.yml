@@ -1,0 +1,20 @@
+- name: Rolling deployment of Microblog
+  hosts: appserver
+  remote_user: deploy
+  become: true
+  serial: 1
+
+  roles:
+    - microblog
+
+  post_tasks:
+    - name: Verify deployed Microblog version
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8000/version"
+        return_content: true
+        status_code: 200
+      register: version_result
+      until: version_result.status == 200 and
+        version_result.content | trim == microblog_version | default('11.0.0')
+      retries: 12
+      delay: 5
