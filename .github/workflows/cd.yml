@@ -39,3 +39,29 @@ jobs:
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/microblog:${{ steps.version.outputs.version }}
           build-args: |
             APP_VERSION=${{ steps.version.outputs.version }}
+  deploy:
+    needs: publish
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ansible
+        run: |
+          python3 -m pip install --user --break-system-packages "ansible>=11,<12"
+          ansible-galaxy collection list community.docker
+
+      - name: Set up SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.AZURE_SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Deploy Microblog to Azure
+        working-directory: ./ansible
+        run: |
+          ansible-playbook -i prod_hosts rolling_deploy.yml \
+            -e "microblog_version=${GITHUB_REF_NAME#v}"

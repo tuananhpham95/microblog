@@ -1,0 +1,8 @@
+- name: Deploy MySQL database
+  hosts: database
+  remote_user: deploy
+  become: true
+
+  roles:
+    - docker
+    - mysql

@@ -1,6 +1,14 @@
----
--   import_playbook: terminate_instances.yml
--   import_playbook: provision_instances.yml
--   import_playbook: gather_instances.yml
--   import_playbook: security_groups.yml
--   import_playbook: 10-first-minutes.yml
+- import_playbook: terminate_instances.yml
+- import_playbook: provision_instances.yml
+- import_playbook: gather_instances.yml
+- import_playbook: security_groups.yml
+- import_playbook: 10-first-minutes.yml
+
+# Deploy MySQL on the load balancer
+- import_playbook: deploy_db.yml
+
+# Deploy Microblog on both appservers
+- import_playbook: deploy_app.yml
+
+# Configure Nginx load balancer
+- import_playbook: deploy_lb.yml

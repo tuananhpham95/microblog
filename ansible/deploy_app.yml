@@ -1,0 +1,16 @@
+- name: Deploy Microblog application
+  hosts: appserver
+  remote_user: deploy
+  become: true
+
+  pre_tasks:
+    - name: Wait for MySQL to accept connections
+      ansible.builtin.wait_for:
+        host: "{{ domain_name }}"
+        port: 3306
+        delay: 5
+        timeout: 180
+
+  roles:
+    - docker
+    - microblog
