@@ -3,7 +3,8 @@
   remote_user: deploy
   become: true
   serial: 1
-
+  vars:
+    mysql_password: "{{ lookup('ansible.builtin.env', 'MYSQL_PASSWORD') }}"
   roles:
     - microblog
 
