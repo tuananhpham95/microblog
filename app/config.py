@@ -26,6 +26,9 @@ class ProdConfig(Config):
     """Production configuration"""
     ENV = "production"
     DEBUG = False
+    SESSION_COOKIE_SAMESITE = 'Lax'
+    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_HTTPONLY = True
 
 class DevConfig(Config):
     """Development configuration"""
